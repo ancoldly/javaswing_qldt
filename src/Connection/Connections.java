@@ -1,8 +1,24 @@
 package Connection;
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.*;
+import java.util.Properties;
 
 public class Connections {
     private static Connection conn;
+
+    // Đọc cấu hình từ file .env ở thư mục gốc của project
+    private static Properties loadEnv() {
+        Properties env = new Properties();
+        try (Reader reader = Files.newBufferedReader(Path.of(".env"))) {
+            env.load(reader);
+        } catch (IOException e) {
+            System.out.println("Không đọc được file .env. Hãy copy .env.example thành .env.");
+        }
+        return env;
+    }
 
     public static void getColection() {
         try {
@@ -10,8 +26,9 @@ public class Connections {
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
         }
-        String user = "sa";
-        String pass = "18072004";
+        Properties env = loadEnv();
+        String user = env.getProperty("DB_USER", "sa");
+        String pass = env.getProperty("DB_PASSWORD", "");
         try {
             conn = DriverManager.getConnection("jdbc:sqlserver://localhost:1433; databaseName = QLDOANHTHU; encrypt = false; trustSeverCerLificate = true", user, pass);
         } catch (SQLException ex) {

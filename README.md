@@ -29,7 +29,7 @@ You need JDK 18, SQL Server and the [Microsoft JDBC Driver](https://learn.micros
 
    Use `NVARCHAR` for text columns so Vietnamese is stored correctly.
 
-3. Set your SQL Server login in `src/Connection/Connections.java`. The app connects to `localhost:1433`.
+3. Copy `.env.example` to `.env` in the project root and set your SQL Server login. The app connects to `localhost:1433`.
 
 4. Run `View.FakeMain`.
 
